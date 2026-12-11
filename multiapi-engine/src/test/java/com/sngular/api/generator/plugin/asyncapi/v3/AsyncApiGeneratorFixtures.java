@@ -236,6 +236,17 @@ public class AsyncApiGeneratorFixtures {
           .build()
   );
 
+  static final List<SpecFile> TEST_REFERENCE_ALL_OF = List.of(
+      SpecFile
+          .builder()
+          .filePath("asyncapigenerator/v3/testReferenceAllOf/event-api.yml")
+          .consumer(OperationParameterObject.builder()
+              .apiPackage("com.sngular.scsplugin.testreferenceallof.consumer")
+              .modelPackage("com.sngular.scsplugin.testreferenceallof.model")
+              .build())
+          .build()
+  );
+
   static final List<SpecFile> TEST_UNSUPPORTED_SCHEMA_FORMAT = List.of(
       SpecFile
           .builder()
@@ -1229,5 +1240,25 @@ public class AsyncApiGeneratorFixtures {
             Collections.emptyList(),
             null)
             && modelTest(path, expectedConsumerModelSchemaFiles, DEFAULT_CONSUMER_MODEL_FOLDER);
+  }
+
+  static Function<Path, Boolean> validateTestReferenceAllOf() {
+    final String ASSETS_PATH = "asyncapigenerator/v3/testReferenceAllOf/assets/";
+    final String GENERATED_FOLDER_BASE = "generated/com/sngular/scsplugin/testreferenceallof/";
+    final String CONSUMER_FOLDER = GENERATED_FOLDER_BASE + "consumer";
+    final String MODEL_FOLDER = GENERATED_FOLDER_BASE + "model";
+
+    final List<String> expectedConsumerFiles = List.of(ASSETS_PATH + "IReceiveSomeMessage.java", ASSETS_PATH + "Subscriber.java");
+    final List<String> expectedModelFiles = List.of(ASSETS_PATH + "SomeMessage.java", ASSETS_PATH + "SomeMessageData.java");
+
+    return path -> commonTest(
+              path,
+              expectedConsumerFiles,
+              Collections.emptyList(),
+              CONSUMER_FOLDER,
+              null,
+              Collections.emptyList(),
+              null)
+          && modelTest(path, expectedModelFiles, MODEL_FOLDER);
   }
 }
